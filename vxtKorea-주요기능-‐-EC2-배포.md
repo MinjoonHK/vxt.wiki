@@ -1,6 +1,6 @@
 ## 📌설명
 
-AWS EC2 배포 진행 순서입니다.
+AWS EC2 배포 및 SSL 발급 순서를 정리하였습니다.
 
 #### 💻Steps
 
@@ -175,3 +175,7 @@ sudo systemctl reload nginx
 ```
 sudo certbot --nginx -d app.example.com
 ```
+
+#### 참고 자료
+<a href="https://www.youtube.com/watch?v=yhiuV6cqkNs">https://www.youtube.com/watch?v=yhiuV6cqkNs</a> <br/>
+<a href="https://zagg2732.tistory.com/50">https://zagg2732.tistory.com/50</a> <br/>
