@@ -74,7 +74,7 @@ node --version
 npm -v
 ```
 
-### 5. github 프로젝트 clone 하기
+#### 5. github 프로젝트 clone 하기
 ```
 cd /home/ec2-user
 ```
@@ -82,7 +82,7 @@ cd /home/ec2-user
 git clone 프로젝트 주소
 ```
 
-### 6. node 실행하기
+#### 6. node 실행하기
 ```
 cd nodejs-aws-codedeploy-pipeline
 ```
@@ -95,12 +95,12 @@ node ./build/server.js
 ```
 
 
-### 7. pm2 설치하기
+#### 7. pm2 설치하기
 ```
 npm install -g pm2
 ```
 
-### 8. pm2 실행과 저장하기
+#### 8. pm2 실행과 저장하기
 ```
 sudo pm2 start ./build/server.js
 ```
@@ -109,4 +109,69 @@ sudo pm2 save
 ```
 
 
-### 9. SSL 발급받기
+#### 9. SSL 발급받기 (http -> https)
+
+##### nginx 설치하기
+```
+sudo apt install nginx
+```
+##### nginx 설정 수정하기
+```
+sudo nano /etc/nginx/sites-available/default
+```
+##### nginx 설정파일
+```
+location /{
+proxy_pass http://<도메인 주소>;
+proxy_http_version 1.1;
+proxy_set_header Upgrade $http_upgrade;
+proxy_set_header Connection 'upgrade';
+proxy_set_header Host $host;
+proxy_cache_bypass $http_upgrade;
+}
+```
+##### nginx 테스트
+```
+sudo nginx -t
+```
+
+##### nginx 재시작
+```
+sudo service nginx restart
+```
+
+#### 10. 도메인 주소 구매한곳 (Route 53, Godaddy 등) 에서 레코드 추가
+
+#### 11. Certbot 설치 및 실행
+```
+sudo snap install core; sudo snap refresh core
+```
+```
+sudo apt remove certbot
+```
+```
+sudo snap install --classic certbot
+```
+```
+sudo ln -s /snap/bin/certbot /usr/bin/cerbot
+```
+
+##### nginx 설정 수정
+```
+sudo nano /etc/nginx/sites-available/default
+```
+```
+...
+server_name example.com
+...
+```
+```
+sudo nginx -t
+```
+```
+sudo systemctl reload nginx
+```
+#### Certbot 으로 SSL 발급받기
+```
+sudo certbot --nginx -d app.example.com
+```
