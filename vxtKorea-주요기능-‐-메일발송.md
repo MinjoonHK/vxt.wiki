@@ -17,7 +17,7 @@ Router 를 활용하여 mail.ts 로 라우팅한후 Class-validator 를 활용�
 <details>
 <summary>mail.ts</summary>
 
-```
+```ts
 import express, { Request, Response } from "express";
 import { MailForm } from "../model/forms/mailform";
 import { validate } from "class-validator";
@@ -59,9 +59,9 @@ export default mailRouter;
 </details>
 
 <details>
-<summary>mail.manager</summary>
+<summary>mail.manager.ts</summary>
 
-```
+```ts
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 import fs from "fs";
@@ -103,7 +103,7 @@ export const sendEmail = async (props: any) => {
 <details>
 <summary>mailform.ts</summary>
 
-```
+```ts
 import { IsEmail, IsString } from "class-validator";
 export class MailForm {
   @IsEmail()
